@@ -26,7 +26,8 @@ function Reveal({ children }) {
   const ref = useRef(null);
   const [shown, setShown] = useState(false);
   useEffect(() => {
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setShown(true); }, { threshold: 0.05 });
+    // The huge top margin counts anything already scrolled past as seen, so a fast jump never leaves a block hidden.
+    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setShown(true); }, { rootMargin: "100000px 0px 0px 0px", threshold: 0.05 });
     obs.observe(ref.current);
     return () => obs.disconnect();
   }, []);
@@ -93,29 +94,31 @@ function TimelineItem({ item }) {
 function ProjectLinks({ project }) {
   return (
     <>
-      {project.liveLink && <a className="link-accent" href={project.liveLink} {...external}>Live Demo ↗</a>}
-      <a href={project.ghLink} {...external}>GitHub ↗</a>
+      {project.liveLink && <a className="btn-small btn-fill" href={project.liveLink} {...external}>Live App ↗</a>}
+      <a className="btn-small" href={project.ghLink} {...external}>Source Code ↗</a>
     </>
   );
 }
 
-function ProjectCard({ project, onOpen }) {
+function ProjectCard({ project, rank, onOpen }) {
   return (
     <article className="card project" style={{ "--accent": project.color }}>
       <a className="banner" href={project.liveLink ?? project.ghLink} {...external}>
         <img src={project.banner} alt={`${project.title}: ${project.sub}`} width="1200" height="627" loading="lazy" decoding="async" />
       </a>
       <div className="project-body">
+        <p className="rank">#{rank} · {project.rank}</p>
         <div className="card-head">
           <h3>{project.title}</h3>
           <span className="date">{project.date}</span>
         </div>
         <p className="project-sub">{project.sub}</p>
+        <p className="cats">{project.cats.join(" · ")}</p>
         <p className="project-desc">{project.desc}</p>
         <Tags items={project.tech} />
         <div className="project-actions">
-          <button type="button" onClick={() => onOpen(project)} aria-label={`Technical highlights: ${project.title}`}>
-            Technical Highlights
+          <button type="button" onClick={() => onOpen(project)} aria-label={`Engineering highlights: ${project.title}`}>
+            Engineering Highlights
           </button>
           <ProjectLinks project={project} />
         </div>
@@ -139,7 +142,7 @@ function ProjectDialog({ project, onClose }) {
     >
       <div className="dialog-body">
         <button type="button" className="dialog-close" aria-label="Close" onClick={() => ref.current.close()}>✕</button>
-        <p className="project-sub">Technical Highlights</p>
+        <p className="project-sub">Engineering Highlights</p>
         <h3 id="dialog-title">{project.title}</h3>
         <Points items={project.highlights} />
         <Tags items={project.tech} />
@@ -231,8 +234,8 @@ export default function Portfolio() {
                 reached <strong>99.14% accuracy</strong>.
               </p>
               <div className="actions">
-                <a className="btn btn-solid" href="#projects">Explore Projects</a>
-                <a className="btn btn-accent" href={PROFILE.cv} download>Download CV</a>
+                <a className="btn btn-solid" href="#projects">Explore Featured Projects</a>
+                <a className="btn btn-accent" href={PROFILE.cv} download>Download Resume / CV</a>
                 <CopyEmail />
               </div>
               <div className="hero-links">
@@ -297,14 +300,14 @@ export default function Portfolio() {
 
         <section id="projects" className="band">
           <div className="wrap">
-            <SectionHeader sub="What I've built" title="Featured Projects" />
+            <SectionHeader sub="What I've built, ranked by engineering depth" title="Featured Projects" />
             <div className="filters" role="group" aria-label="Filter projects by category">
               {PROJECT_FILTERS.map(f => (
                 <button type="button" key={f} aria-pressed={filter === f} onClick={() => setFilter(f)}>{f}</button>
               ))}
             </div>
             <div className="projects">
-              {visible.map(p => <Reveal key={p.title}><ProjectCard project={p} onOpen={setOpenProject} /></Reveal>)}
+              {visible.map(p => <Reveal key={p.title}><ProjectCard project={p} rank={PROJECTS.indexOf(p) + 1} onOpen={setOpenProject} /></Reveal>)}
             </div>
           </div>
         </section>
