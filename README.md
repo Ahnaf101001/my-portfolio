@@ -1,16 +1,25 @@
-# React + Vite
+# Ahnaf Khan Sadaf: Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Personal portfolio built with React and Vite. Live at **https://ahnafkhansadaf.netlify.app/**
 
-Currently, two official plugins are available:
+## Structure
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Path | What it holds |
+|---|---|
+| `src/data.js` | All content: profile, experience, projects, skills, certifications |
+| `src/App.jsx` | Layout and components |
+| `src/index.css` | Styles |
+| `public/images/projects/` | Project banners (1200x627 PNG) |
+| `public/*.pdf` | Downloadable CV and one-page résumé |
 
-## React Compiler
+## Commands
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev       # local development
+npm run lint
+npm run build     # production build in dist/
+npm run preview   # serve the production build
+```
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Pushing to `main` deploys to Netlify.
