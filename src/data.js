@@ -101,6 +101,7 @@ export const PROJECTS = [
       "**421 automated tests**, plus a Windows installer and an Android companion app over an encrypted connection.",
     ],
     color: "#22d3ee",
+    liveLink: "https://sammiwebapp.netlify.app/",
     ghLink: "https://github.com/Ahnaf101001/S.A.M.M.I.",
   },
   {
