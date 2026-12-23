@@ -19,7 +19,7 @@ export const PROFILE = {
 
 export const METRICS = [
   { value: "99.14%", label: "Accuracy", detail: "SE-Attention CNN thesis on an 18,000-image dataset", color: "#34d399" },
-  { value: "48 AI Tools", label: "74+ tok/s", detail: "Local-first voice & vision AI on a 4 GB GPU", color: "#22d3ee" },
+  { value: "49 AI Tools", label: "74–78 tok/s", detail: "S.A.M.M.I. local-first voice & vision AI on a 4 GB GPU", color: "#22d3ee" },
   { value: "Multi-Tenant SaaS", label: "In production", detail: "TypeScript, RBAC, webhooks & n8n", color: "#a78bfa" },
   { value: "30+ Projects", label: "Shipped", detail: "ICPC Dhaka Regional participant & bdapps National Hackathon regional finalist", color: "#fbbf24" },
 ];
@@ -85,20 +85,20 @@ export const PROJECT_FILTERS = ["All", "AI & ML", "Full-Stack Platforms", "Web A
 // Claims here are checked against each project's source; keep them that way.
 export const PROJECTS = [
   {
-    title: "S.A.M.M.I.",
-    sub: "Personal Desktop AI Assistant",
+    title: "S.A.M.M.I. (Sophisticated Adaptive Multimodal Machine Intelligence)",
+    sub: "Local-First Voice AI Assistant for Windows",
     date: "2026",
     rank: "Flagship · Local-First AI",
     cats: ["AI & ML"],
     banner: "/images/projects/sammi-banner.png",
     tech: ["Electron", "TypeScript", "Node.js", "Python", "Ollama", "PowerShell", "Android"],
-    desc: "Local-first voice AI assistant for Windows with Offline, Hybrid, and Online LLM modes, English & Bangla voice, screen and camera vision, 48 built-in tools with human-in-the-loop approval, and an encrypted Android companion app.",
+    desc: "S.A.M.M.I. (Sophisticated Adaptive Multimodal Machine Intelligence) is a local-first voice AI assistant for Windows with Offline, Hybrid, and Online modes, English, বাংলা & Banglish voice, screen and camera vision, 49 built-in PC automation tools behind a human-in-the-loop approval gate, and an encrypted Android companion app.",
     highlights: [
       "**Five LLM providers, one interface:** Ollama, llama.cpp, OpenAI, Gemini, and Anthropic, routed by Offline / Hybrid / Online mode.",
-      "**74+ tokens/s on a 4 GB laptop GPU:** a service orchestrator starts only what each mode needs and frees GPU memory between models.",
-      "**Two-tier approval gate:** destructive actions always wait for an explicit yes or no.",
-      "**Local speech pipeline:** Python services running Whisper speech-to-text and Kokoro text-to-speech.",
-      "**421 automated tests**, plus a Windows installer and an Android companion app over an encrypted connection.",
+      "**74–78 tokens/s on a 4 GB RTX 3050 Ti:** a 3B model runs fully on the GPU (37/37 layers, about 2.3 GB VRAM); a service orchestrator starts only what each mode needs and frees GPU memory between models.",
+      "**Tier-2 approval gate:** every destructive tool call waits for an explicit yes or no.",
+      "**Thermal & RAM watchdogs with hysteresis:** the model is unloaded when the GPU runs hot or RAM runs short, and only reloads once readings stay safely below the limit.",
+      "**468 passing unit tests**, local Whisper speech-to-text and Kokoro text-to-speech, a Windows installer, and an Android companion app (v1.4.1) over an encrypted connection.",
     ],
     color: "#22d3ee",
     liveLink: "https://sammiwebapp.netlify.app/",

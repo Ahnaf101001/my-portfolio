@@ -230,7 +230,7 @@ export default function Portfolio() {
               <h1>Full-stack developer building <em>production SaaS</em> and <em>local-first AI</em></h1>
               <p className="pitch">
                 I ship full-stack <strong>TypeScript, Next.js, and Node.js</strong> features for multi-tenant SaaS in production at Desh-IT BD.
-                On my own time I built <strong>S.A.M.M.I.</strong>, a voice AI assistant that runs on a 4 GB GPU, and my CNN research
+                On my own time I built <strong>S.A.M.M.I. (Sophisticated Adaptive Multimodal Machine Intelligence)</strong>, a local-first voice AI assistant with 49 tools that runs on a 4 GB GPU, and my CNN research
                 reached <strong>99.14% accuracy</strong>.
               </p>
               <div className="actions">
